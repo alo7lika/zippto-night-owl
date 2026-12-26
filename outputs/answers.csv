@@ -1,0 +1,13 @@
+question,answer,query
+1,"316,981","COUNT(*) after dedupe, test exclusion, city normalization, delivered-only filter"
+2,"Bengaluru: ₹32,123,771.74; Mumbai: ₹29,164,027.49; Gurugram: ₹17,017,372.66; Hyderabad: ₹16,815,852.52",SUM(gmv - linked_refund_gmv) GROUP BY city ORDER BY net_gmv DESC
+3,16.89%,COUNTIF(night)/COUNT(*) since launch
+4,Night ₹475.08; day ₹575.30,AVG(gmv) GROUP BY night
+5,Night 80.31%; day 66.58%,AVG(delivered_minutes <= promised_minutes) GROUP BY night
+6,Night ₹-21.52; day ₹97.17,AVG(net_revenue - rider - packaging - allocated night store cost) GROUP BY night; store-nights built from all enabled stores x calendar nights
+7,Hyderabad (₹-52.14/night order),"GROUP BY city on night orders, ORDER BY AVG(contribution_margin) ASC"
+8,"85.72% (7,687/8,968)",Customers with >=1 night order; share with COUNT(*) >=2
+9,Night 2.72%; day 1.81%,SUM(linked refunded GMV)/SUM(GMV) GROUP BY night
+10,"3,702","COUNT(order_id)-COUNT(DISTINCT order_id), keep first source row"
+11,"102,224",COUNT(*) WHERE created_at ends in Z (UTC-stamped raw rows)
+12,Free 0.7467; control 0.6501; lift 14.85%,SUM(night_orders)/assigned_users by randomized group; lift=free/control-1
