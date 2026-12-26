@@ -4,7 +4,7 @@
 
 An end-to-end analysis of Zippto’s midnight-to-4 AM delivery launch across four cities. This project examines order economics, customer behavior, service performance, data quality, and a free-delivery experiment.
 
-> **Decision:** Night delivery attracts repeat demand, but currently loses money per order. Improve the unit economics and validate demand benefits before scaling.
+> **Decision:** Night delivery attracts repeat demand, but currently loses money per order. Improve the unit economics and validate the demand benefit before scaling.
 
 ## 📊 Dashboard preview
 
@@ -23,7 +23,15 @@ An end-to-end analysis of Zippto’s midnight-to-4 AM delivery launch across fou
 | Night repeat rate | **85.72%** |
 | Free-delivery lift in night orders per assigned user | **14.85%** |
 
-The free-delivery experiment increased night-order frequency, while contribution per assigned user was lower in the free-delivery group.
+The experiment increased night-order frequency. Contribution per assigned user was lower in the free-delivery group, so demand lift alone does not establish that the offer is profitable.
+
+## 🔎 What’s included
+
+- **Data cleaning:** duplicate removal, test-order exclusion, city normalization, timestamp handling, and linked refunds.
+- **Unit economics:** revenue after discounts, rider costs, packaging, and allocated night-store costs.
+- **Experiment analysis:** free-delivery versus control, including conversion, order frequency, AOV, contribution, confidence intervals, and weekly trends.
+- **CFO decision memo** and an AI judgment section documenting how AI was checked.
+- **Interactive Streamlit dashboard** with city and week filters.
 
 ## 🗂️ Project files
 
@@ -50,7 +58,7 @@ Zippto/
 
 ## ▶️ Run locally
 
-From a terminal in the `outputs` folder:
+From the `outputs` folder:
 
 ```powershell
 python analyze.py
@@ -68,7 +76,7 @@ Open the local URL printed by Streamlit, usually `http://localhost:8501`.
 
 ## 📄 Report
 
-See [`outputs/report.md`](outputs/report.md) for data-quality decisions, answers to all 12 questions, unit economics, experiment results, risks, and the CFO memo.
+See [`outputs/report.md`](outputs/report.md) for data-quality decisions, all 12 answers, unit economics, experiment results, risks, and the CFO memo.
 
 ## 🛠️ Tools
 
