@@ -10,7 +10,7 @@ An end-to-end analysis of Zippto’s midnight-to-4 AM delivery launch across fou
 
 ![Zippto Night Owl dashboard preview](assets/dashboard-preview.png)
 
-**Live dashboard:** _Add the public Streamlit link after deployment._
+**Live dashboard:** https://zippto-night-owl7.streamlit.app/
 
 ## 📌 Key findings
 
