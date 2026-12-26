@@ -19,8 +19,8 @@
 | 3 | 16.89% | `COUNTIF(night)/COUNT(*) since launch` |
 | 4 | Night ₹475.08; day ₹575.30 | `AVG(gmv) GROUP BY night` |
 | 5 | Night 80.31%; day 66.58% | `AVG(delivered_minutes <= promised_minutes) GROUP BY night` |
-| 6 | Night −₹21.52; day ₹97.17 | `AVG(net_revenue - rider - packaging - allocated night store cost) GROUP BY night; store-nights built from all enabled stores x calendar nights` |
-| 7 | Hyderabad (−₹52.14/night order) | `GROUP BY city on night orders, ORDER BY AVG(contribution_margin) ASC` |
+| 6 | Night ₹-21.52; day ₹97.17 | `AVG(net_revenue - rider - packaging - allocated night store cost) GROUP BY night; store-nights built from all enabled stores x calendar nights` |
+| 7 | Hyderabad (₹-52.14/night order) | `GROUP BY city on night orders, ORDER BY AVG(contribution_margin) ASC` |
 | 8 | 85.72% (7,687/8,968) | `Customers with >=1 night order; share with COUNT(*) >=2` |
 | 9 | Night 2.72%; day 1.81% | `SUM(linked refunded GMV)/SUM(GMV) GROUP BY night` |
 | 10 | 3,702 | `COUNT(order_id)-COUNT(DISTINCT order_id), keep first source row` |
@@ -33,15 +33,15 @@ Revenue formula: `0.22 × (GMV − discount) + delivery fee`. Contribution then 
 
 ## Experiment readout
 
-Assignment users: free delivery 21,098, control 20,902. City mix is consistent with randomization (chi-square p=0.492). Night orders per assigned user: 0.7467 vs 0.6501; lift 14.85%. The difference is 0.0966 orders/user (95% CI 0.0670 to 0.1262; p<0.001). Conversion differs by 0.04 percentage points (95% CI −0.55 to 0.63; p=0.89). Total orders per assigned user are +0.1292 (95% CI 0.0635 to 0.1949; p=0.00012). GMV per assigned user is +₹73.97 (95% CI ₹35.99 to ₹111.95; p=0.00014). Contribution per assigned user is −₹14.16 (95% CI −₹20.39 to −₹7.93; p=0.0000084). AOV among purchasers: free ₹563.12; control ₹560.75; difference ₹2.38 (95% CI −₹1.01 to ₹5.76; p=0.17). AOV is conditional on purchasing, so interpret descriptively.
+Assignment users: free delivery 21,098, control 20,902. City mix is consistent with randomization (chi-square p=0.492). Night orders per assigned user: 0.7467 vs 0.6501; lift 14.85%. Difference: 0.0966 orders/user (95% CI 0.0670 to 0.1262; p<0.001). Conversion difference is 0.04 percentage points (95% CI -0.55 to 0.63; p=0.89). Order frequency, GMV and contribution results with intervals are in `experiment_tests.csv`. AOV among purchasers: free ₹563.12; control ₹560.75; difference ₹2.38 (95% CI ₹-1.01 to ₹5.76; p=0.17). AOV is conditional on purchasing, so interpret descriptively.
 
-Weekly night orders per assigned user show a narrowing free/control gap, reaching near parity in the last observed week; this suggests a possible novelty fade but is not conclusive. See `experiment_weekly.csv`. Assignment is customer-level; analysis assumes no cross-group interference.
+Weekly night orders per assigned user show a narrowing free/control gap, reaching near parity in the last partial week; this suggests a possible novelty fade but is not conclusive. See `experiment_weekly.csv`. Assignment is customer-level; analysis assumes no cross-group interference.
 
 ## CFO memo
 
 **Decision:** Do not scale night delivery as currently configured; redesign the unit economics and validate the demand benefit before expanding.
 
-1. Night contribution margin averages −₹21.52 per order versus ₹97.17 by day.
+1. Night contribution margin averages ₹-21.52 per order versus ₹97.17 by day.
 2. Night orders represent 16.89% of post-launch orders; night repeat rate is 85.72%.
 3. Free-delivery night orders per assigned user changed 14.85% relative to control, with a statistically significant increase in night frequency but lower contribution per assigned user.
 
